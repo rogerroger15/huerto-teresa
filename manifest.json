@@ -1,0 +1,17 @@
+{
+ "name": "L'hort de la Teresa",
+ "short_name": "Hort Teresa",
+ "start_url": ".",
+ "scope": ".",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#2a1a12",
+ "theme_color": "#2a1a12",
+ "icons": [
+  {
+   "src": "icono.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

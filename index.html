@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Hort Teresa">
+<meta name="theme-color" content="#2a1a12">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" href="icono.png">
+<title>El huerto de Teresa</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #2a1a12; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #unity-canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; background: #2a1a12; }
+  #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f7e6c4; font: 600 20px system-ui, sans-serif; gap: 18px; }
+  #barra { width: 60vw; max-width: 360px; height: 14px; border: 3px solid #f7e6c4; border-radius: 4px; }
+  #barra div { height: 100%; width: 0; background: #7cc04a; }
+  #gira { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; background: #2a1a12; color: #f7e6c4; font: 600 22px system-ui, sans-serif; padding: 30px; z-index: 9; }
+  @media (orientation: portrait) { #gira { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="carga"><div>L'hort de la Teresa</div><div id="barra"><div></div></div></div>
+<div id="gira">Gira el móvil 🔄<br><br>Gira el mòbil</div>
+<script>
+  var canvas = document.getElementById('unity-canvas');
+  function ajusta() { var r = window.devicePixelRatio || 1; canvas.width = Math.round(canvas.clientWidth * r); canvas.height = Math.round(canvas.clientHeight * r); }
+  var s = document.createElement('script');
+  s.src = 'Build/Web.loader.js';
+  s.onload = function () {
+    createUnityInstance(canvas, {
+      dataUrl: 'Build/Web.data.unityweb',
+      frameworkUrl: 'Build/Web.framework.js.unityweb',
+      codeUrl: 'Build/Web.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: "Huerto",
+      productName: "El huerto de Teresa",
+      productVersion: "0.1.0",
+      matchWebGLToCanvasSize: true,
+      autoSyncPersistentDataPath: true, // la partida se guarda sola en el navegador
+      devicePixelRatio: window.devicePixelRatio || 1
+    }, function (p) { document.querySelector('#barra div').style.width = (100 * p) + '%'; })
+    .then(function () { document.getElementById('carga').remove(); })
+    .catch(function (e) { document.getElementById('carga').innerText = 'No se ha podido cargar: ' + e; });
+  };
+  document.body.appendChild(s);
+  // Pide al navegador que no borre la partida.
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+</script>
+</body>
+</html>
