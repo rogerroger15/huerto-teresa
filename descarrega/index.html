@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a12">
+<link rel="icon" href="../icono.png">
+<title>L'Hort de la Teresa · Descarrega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --fusta:#2a1a12; --crema:#f7e6c4; --paper:#fff4dc; --vora:#7a4a2a; --verd:#5fae3b; --verd2:#3f7f24; --blau:#3d8fd6; --blau2:#25609b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--fusta) repeating-linear-gradient(0deg, transparent 0 22px, rgba(0,0,0,.12) 22px 24px); color: #3a2414; font-family: "Pixelify Sans", system-ui, sans-serif; display: flex; justify-content: center; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
+  main { width: 100%; max-width: 460px; }
+  header { text-align: center; color: var(--crema); margin-bottom: 18px; }
+  header img { width: 96px; height: 96px; image-rendering: pixelated; border-radius: 22px; border: 4px solid var(--crema); box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  h1 { font-size: 34px; margin: 12px 0 4px; letter-spacing: .5px; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+  header p { margin: 0; font-size: 18px; opacity: .85; }
+  .carta { background: var(--paper); border: 4px solid var(--vora); border-radius: 14px; box-shadow: 0 6px 0 rgba(0,0,0,.35), inset 0 0 0 3px #ffe9be; padding: 18px 18px 20px; margin-bottom: 18px; position: relative; }
+  .carta.teu { outline: 4px solid #ffd34d; outline-offset: 3px; }
+  .etiqueta { display: none; position: absolute; top: -14px; right: 14px; background: #ffd34d; color: #3a2414; font-size: 14px; padding: 3px 10px; border: 3px solid var(--vora); border-radius: 8px; }
+  .carta.teu .etiqueta { display: block; }
+  h2 { margin: 0 0 4px; font-size: 26px; }
+  .sub { margin: 0 0 14px; font-size: 17px; color: #6b4a30; }
+  .boto { display: block; text-align: center; text-decoration: none; color: #fff; font-size: 24px; font-weight: 700; padding: 14px; border-radius: 10px; border: 3px solid #2a1a12; text-shadow: 0 2px 0 rgba(0,0,0,.35); box-shadow: inset 0 -6px 0 rgba(0,0,0,.25); margin-bottom: 14px; }
+  .boto:active { transform: translateY(3px); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); }
+  .iphone .boto { background: var(--blau); }
+  .android .boto { background: var(--verd); }
+  ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.45; }
+  li { margin-bottom: 6px; }
+  b { color: #2a1a12; }
+  .nota { font-size: 15px; color: #6b4a30; margin: 10px 0 0; }
+  .icona { display: inline-block; vertical-align: -3px; }
+  footer { text-align: center; color: var(--crema); opacity: .7; font-size: 15px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icono.png" alt="">
+    <h1>L'Hort de la Teresa</h1>
+    <p>Escull el teu mòbil i a plantar!</p>
+  </header>
+
+  <section class="carta iphone" id="iphone">
+    <span class="etiqueta">El teu mòbil</span>
+    <h2>Tens un iPhone?</h2>
+    <p class="sub">El joc funciona des del navegador, sense instal·lar res.</p>
+    <a class="boto" href="https://rogerroger15.github.io/huerto-teresa/">Obrir el joc</a>
+    <ol>
+      <li>Obre l'enllaç amb <b>Safari</b> (no des de WhatsApp, Instagram ni Chrome).</li>
+      <li>Toca el botó de <b>Compartir</b> <svg class="icona" width="18" height="20" viewBox="0 0 18 20"><path d="M9 1v11M5 5l4-4 4 4M3 9H1v10h16V9h-2" fill="none" stroke="#25609b" stroke-width="2"/></svg> de la barra de baix.</li>
+      <li>Tria <b>«Afegeix a la pantalla d'inici»</b>.</li>
+      <li>Obre el joc amb la icona nova: es veurà a pantalla completa. Posa el mòbil de costat!</li>
+    </ol>
+  </section>
+
+  <section class="carta android" id="android">
+    <span class="etiqueta">El teu mòbil</span>
+    <h2>Tens un Android?</h2>
+    <p class="sub">Descarrega l'aplicació i instal·la-la al mòbil.</p>
+    <a class="boto" href="../HortDeLaTeresa.apk" download>Descarregar l'APK</a>
+    <ol>
+      <li>Toca <b>Descarregar l'APK</b> i espera que acabi.</li>
+      <li>Obre el fitxer <b>HortDeLaTeresa.apk</b> (a les notificacions o a «Baixades»).</li>
+      <li>Si el mòbil t'ho demana, dona permís per <b>instal·lar aplicacions d'aquesta font</b>.</li>
+      <li>Toca <b>Instal·la</b> i ja la tindràs amb les altres aplicacions.</li>
+    </ol>
+    <p class="nota">Si surt un avís de «aplicació desconeguda», és perquè no ve de Google Play: toca <b>Més detalls → Instal·la igualment</b>.</p>
+  </section>
+
+  <footer>Fet amb molt d'amor per a l'àvia Teresa</footer>
+</main>
+<script>
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
+  var el = ios ? document.getElementById("iphone") : and ? document.getElementById("android") : null;
+  if (el) { el.classList.add("teu"); el.parentNode.insertBefore(el, el.parentNode.children[1]); }
+</script>
+</body>
+</html>
